@@ -1,0 +1,157 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string"
+      },
+      "opportunityType": {
+        "type": "string"
+      },
+      "jurisdiction": {
+        "type": "string"
+      },
+      "countryCode": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "description": {
+        "type": "string"
+      },
+      "buyerAgency": {
+        "type": "string"
+      },
+      "sourceUrl": {
+        "type": "string"
+      },
+      "opportunityTier": {
+        "type": "string"
+      },
+      "opportunityScore": {
+        "type": "number"
+      },
+      "valueAmount": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "estimatedValueUsd": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "daysUntilDeadlineOrExpiry": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "incumbentVendor": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "publishedDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "deadlineOrExpiryDate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "valueCurrency": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "classificationCodes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "scoreReasons": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "rawReference": {
+        "type": "object"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Ranked opportunities",
+      "transformation": {
+        "fields": [
+          "title",
+          "opportunityScore",
+          "opportunityTier",
+          "countryCode",
+          "buyerAgency",
+          "incumbentVendor",
+          "estimatedValueUsd",
+          "deadlineOrExpiryDate",
+          "sourceUrl"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "opportunityScore": {
+            "label": "Opportunity score",
+            "format": "number"
+          },
+          "opportunityTier": {
+            "label": "Opportunity tier",
+            "format": "text"
+          },
+          "countryCode": {
+            "label": "Country code",
+            "format": "text"
+          },
+          "buyerAgency": {
+            "label": "Buyer agency",
+            "format": "text"
+          },
+          "incumbentVendor": {
+            "label": "Incumbent vendor",
+            "format": "text"
+          },
+          "estimatedValueUsd": {
+            "label": "Estimated value USD",
+            "format": "number"
+          },
+          "deadlineOrExpiryDate": {
+            "label": "Deadline or expiry date",
+            "format": "text"
+          },
+          "sourceUrl": {
+            "label": "Source url",
+            "format": "link"
+          }
+        }
+      }
+    }
+  }
+}

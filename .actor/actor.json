@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "govcon-recompete-procurement-mcp",
+  "title": "GovCon Recompete & Global Public Procurement MCP (US + UK + EU)",
+  "description": "Rank expiring US federal contracts and open UK and EU tenders by timing, estimated value and keyword relevance.",
+  "version": "0.1",
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "usesStandbyMode": false,
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

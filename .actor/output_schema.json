@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "GovCon Recompete & Global Public Procurement MCP (US + UK + EU)",
+  "properties": {
+    "opportunities": {
+      "type": "string",
+      "title": "Ranked opportunities",
+      "description": "Expiring contracts and active tenders with scores and links.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Filter audit",
+      "description": "UTC date, result counts, skipped sources and warnings.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}

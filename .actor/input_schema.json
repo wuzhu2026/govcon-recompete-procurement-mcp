@@ -1,0 +1,109 @@
+{
+  "title": "GovCon Recompete & Global Public Procurement MCP (US + UK + EU)",
+  "description": "Rank expiring US federal contracts and open UK and EU tenders by timing, estimated value and keyword relevance.",
+  "schemaVersion": 1,
+  "type": "object",
+  "properties": {
+    "sources": {
+      "title": "Sources",
+      "description": "Select official sources.",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string",
+        "enum": [
+          "us_recompete",
+          "uk_contracts_finder",
+          "eu_ted"
+        ]
+      },
+      "default": [
+        "us_recompete",
+        "uk_contracts_finder",
+        "eu_ted"
+      ]
+    },
+    "keywords": {
+      "title": "Keywords",
+      "description": "Search terms such as software or cloud.",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "countries": {
+      "title": "Countries",
+      "description": "ISO alpha-2 or alpha-3 buyer markets.",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cpvOrNaicsPrefix": {
+      "title": "CPV or NAICS prefix",
+      "description": "CPV or NAICS prefixes such as 72 or 5415.",
+      "type": "array",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      }
+    },
+    "daysBack": {
+      "title": "Days back",
+      "description": "Publication lookback for UK and EU notices.",
+      "type": "integer",
+      "default": 14,
+      "minimum": 1,
+      "maximum": 90
+    },
+    "recompeteMinDaysOut": {
+      "title": "Recompete min days out",
+      "description": "Earliest US contract expiry in days.",
+      "type": "integer",
+      "default": 30,
+      "minimum": 0,
+      "maximum": 730
+    },
+    "recompeteMaxDaysOut": {
+      "title": "Recompete max days out",
+      "description": "Latest US contract expiry in days.",
+      "type": "integer",
+      "default": 365,
+      "minimum": 7,
+      "maximum": 1095
+    },
+    "minValueUsd": {
+      "title": "Min value USD",
+      "description": "Positive thresholds exclude unknown USD estimates.",
+      "type": "number",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxResultsPerSource": {
+      "title": "Max results per source",
+      "description": "Maximum retained per source.",
+      "type": "integer",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "maxTotalResults": {
+      "title": "Max total results",
+      "description": "Overall output limit.",
+      "type": "integer",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "minOpportunityScore": {
+      "title": "Min opportunity score",
+      "description": "Minimum inclusive score.",
+      "type": "integer",
+      "default": 0,
+      "minimum": 0,
+      "maximum": 100
+    }
+  }
+}

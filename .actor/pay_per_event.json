@@ -1,0 +1,10 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "events": {
+    "procurement-opportunity": {
+      "title": "Procurement opportunity",
+      "description": "One ranked opportunity saved to the dataset. No events for empty results.",
+      "priceUsd": 0.008
+    }
+  }
+}
