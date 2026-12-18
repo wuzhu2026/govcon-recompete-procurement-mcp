@@ -6,16 +6,11 @@
   "properties": {
     "sources": {
       "title": "Sources",
-      "description": "Select official sources.",
+      "description": "Select official sources: us_recompete, uk_contracts_finder, eu_ted.",
       "type": "array",
       "editor": "stringList",
       "items": {
-        "type": "string",
-        "enum": [
-          "us_recompete",
-          "uk_contracts_finder",
-          "eu_ted"
-        ]
+        "type": "string"
       },
       "default": [
         "us_recompete",
