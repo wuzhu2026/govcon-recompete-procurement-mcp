@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.wuzhu2026/govcon-recompete-procurement-mcp",
+  "description": "Find expiring US federal awards and new UK and EU tenders via Apify MCP. Auth needed. Pay per event.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/wuzhu2026/govcon-recompete-procurement-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp"
+    }
+  ]
+}
