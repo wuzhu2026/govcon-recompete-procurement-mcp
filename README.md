@@ -2,12 +2,17 @@
 
 Find US federal contracts approaching expiry alongside UK and European tender notices. Each result includes the buyer, a link to the official record, the relevant date and a breakdown of its score. US awards also identify the incumbent when disclosed.
 
-- [Apify Store](https://apify.com/wuzhu/govcon-recompete-procurement-mcp)
-- [Apify MCP endpoint](https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp)
-
 ## Run a search
 
-Use the Actor input in Apify or add the MCP endpoint to your client and authenticate with Apify. The hosted MCP integration runs the Actor on demand. A useful first request is “Find software contracts expiring in the US in 60–270 days and recent UK and EU software tenders. Show the buyer, incumbent, key date and official link.”
+**Official MCP Registry ID** [`io.github.wuzhu2026/govcon-recompete-procurement-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.wuzhu2026/govcon-recompete-procurement-mcp)
+
+1. Add this **Streamable HTTP** endpoint to your MCP client: `https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp`
+2. Authenticate with Apify via OAuth or a Bearer token in the `Authorization` header. Never put tokens in the URL.
+3. Call `tools/list` to find `wuzhu--govcon-recompete-procurement-mcp`, then run it with the software procurement example below.
+
+**Pay-Per-Event (PPE)** · One event per returned opportunity. Empty results are free. See [Apify Store](https://apify.com/wuzhu/govcon-recompete-procurement-mcp) for pricing.
+
+A useful first request is “Find software contracts expiring in the US in 60–270 days and recent UK and EU software tenders. Show the buyer, incumbent, key date and official link.”
 
 ```json
 {
