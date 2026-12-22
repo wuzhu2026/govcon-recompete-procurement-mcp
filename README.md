@@ -27,6 +27,56 @@ A useful first request is “Find software contracts expiring in the US in 60–
 
 Each final dataset row triggers one `procurement-opportunity` event at **$0.008**. Twelve rows cost $0.096 in result events. Filtered records, duplicates and empty runs trigger zero additional events.
 
+## Quick Setup (Claude Desktop / Cursor / Windsurf / Claude Code)
+
+Choose one client. For token-based setup, replace `<YOUR_APIFY_TOKEN>` with your [Apify API token](https://console.apify.com/settings/integrations) locally. Keep credentials out of version control. If you already have `mcpServers`, merge only the new entry.
+
+### Claude Desktop
+
+In **Settings → Connectors**, add a custom connector named `govcon-recompete-procurement`. Paste this URL and sign in with Apify via OAuth.
+
+```text
+https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp
+```
+
+### Cursor
+
+Save in `~/.cursor/mcp.json` and enable the server in Cursor.
+
+```json
+{
+  "mcpServers": {
+    "govcon-recompete-procurement": {
+      "url": "https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp",
+      "headers": { "Authorization": "Bearer <YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+### Windsurf
+
+Save in `~/.codeium/windsurf/mcp_config.json` and refresh Cascade’s MCP servers.
+
+```json
+{
+  "mcpServers": {
+    "govcon-recompete-procurement": {
+      "serverUrl": "https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp",
+      "headers": { "Authorization": "Bearer <YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+### Claude Code
+
+Run from your project directory, then check the connection with `/mcp` in Claude Code.
+
+```sh
+claude mcp add --transport http govcon-recompete-procurement "https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp" --header "Authorization: Bearer <YOUR_APIFY_TOKEN>"
+```
+
 ## Inputs
 
 | Field | Default | Behavior |
