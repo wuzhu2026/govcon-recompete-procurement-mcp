@@ -1,31 +1,48 @@
 # Cross-Atlantic GovCon Recompete & Public Procurement Intelligence MCP
 
+[![Apify Store](https://img.shields.io/badge/Apify%20Store-wuzhu%2Fgovcon--recompete--procurement--mcp-00B2FF?logo=apify&logoColor=white)](https://apify.com/wuzhu/govcon-recompete-procurement-mcp)
+
 Find US federal contracts approaching expiry alongside UK and European tender notices. Each result includes the buyer, a link to the official record, the relevant date and a breakdown of its score. US awards also identify the incumbent when disclosed.
 
-## Run a search
+## Quick Try — 1 procurement lead
 
-**Official MCP Registry ID** [`io.github.wuzhu2026/govcon-recompete-procurement-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.wuzhu2026/govcon-recompete-procurement-mcp)
-
-1. Add this **Streamable HTTP** endpoint to your MCP client: `https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp`
-2. Authenticate with Apify via OAuth or a Bearer token in the `Authorization` header. Never put tokens in the URL.
-3. Call `tools/list` to find `wuzhu--govcon-recompete-procurement-mcp`, then run it with the software procurement example below.
-
-**Pay-Per-Event (PPE)** · One event per returned opportunity. Empty results are free. See [Apify Store](https://apify.com/wuzhu/govcon-recompete-procurement-mcp) for pricing.
-
-A useful first request is “Find software contracts expiring in the US in 60–270 days and recent UK and EU software tenders. Show the buyer, incumbent, key date and official link.”
+1. Open the [Apify Store listing](https://apify.com/wuzhu/govcon-recompete-procurement-mcp), click **Try** or **Start** and sign in to Apify. No MCP setup is needed.
+2. In **Input → JSON**, replace the entire input with this query.
 
 ```json
 {
-  "keywords": ["software"],
-  "daysBack": 14,
-  "recompeteMinDaysOut": 60,
-  "recompeteMaxDaysOut": 270,
-  "maxResultsPerSource": 5,
-  "maxTotalResults": 12
+  "keywords": [
+    "software"
+  ],
+  "maxResultsPerSource": 1,
+  "maxTotalResults": 1
 }
 ```
 
-Each final dataset row triggers one `procurement-opportunity` event at **$0.008**. Twelve rows cost $0.096 in result events. Filtered records, duplicates and empty runs trigger zero additional events.
+**Pay per event.** One returned opportunity costs $0.008 at the base rate ($8/1,000). Eligible Apify subscribers may see Store rates starting at $5.60/1,000. The live Store price for your account applies. No matches means no event charge.
+
+Click **Start** and open **Output → Ranked opportunities** or the default dataset. Check `buyerAgency` and `deadlineOrExpiryDate` against `sourceUrl`. A US expiry is a lead, not a confirmed tender. If no rows appear, check **Filter audit** for warnings and try removing `keywords`.
+
+### Schema example — selected output fields
+
+These are field types only. The date means contract expiry for US awards and submission deadline for UK or EU tenders.
+
+| Field | Type |
+| --- | --- |
+| `title` | string |
+| `buyerAgency` | string |
+| `incumbentVendor` | string or null |
+| `deadlineOrExpiryDate` | string or null |
+| `opportunityScore` | number |
+| `sourceUrl` | string |
+
+## MCP quick start
+
+**Official MCP Registry ID** [`io.github.wuzhu2026/govcon-recompete-procurement-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.wuzhu2026/govcon-recompete-procurement-mcp)
+
+The Apify **Streamable HTTP** endpoint requires `Authorization: Bearer <token>`. Anonymous calls are not supported. OAuth clients supply the token after sign-in. Never put tokens in the URL.
+
+After setup, call `tools/list` to find `wuzhu--govcon-recompete-procurement-mcp`, then run it with the Quick Try JSON above.
 
 ## Quick Setup (Claude Desktop / Cursor / Windsurf / Claude Code)
 
@@ -33,13 +50,32 @@ Choose one client. For token-based setup, replace `<YOUR_APIFY_TOKEN>` with your
 
 ### Claude Desktop
 
-In **Settings → Connectors**, add a custom connector named `govcon-recompete-procurement`. Paste this URL and sign in with Apify via OAuth.
+For token access, install Node.js with `npx`. Open **Settings → Developer → Edit Config**, add this to `claude_desktop_config.json` and fully restart Claude Desktop. The local `mcp-remote` bridge connects to Apify over Streamable HTTP.
+
+```json
+{
+  "mcpServers": {
+    "govcon-recompete-procurement": {
+      "command": "npx",
+      "args": [
+        "-y", "mcp-remote",
+        "https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp",
+        "--transport", "http-only",
+        "--header", "Authorization:${AUTH_HEADER}"
+      ],
+      "env": { "AUTH_HEADER": "Bearer <YOUR_APIFY_TOKEN>" }
+    }
+  }
+}
+```
+
+Alternatively, for OAuth, in **Settings → Connectors**, add a custom connector named `govcon-recompete-procurement`. Paste this URL and sign in with Apify via OAuth.
 
 ```text
 https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp
 ```
 
-### Cursor
+### Cursor (native remote HTTP)
 
 Save in `~/.cursor/mcp.json` and enable the server in Cursor.
 
@@ -76,6 +112,23 @@ Run from your project directory, then check the connection with `/mcp` in Claude
 ```sh
 claude mcp add --transport http govcon-recompete-procurement "https://mcp.apify.com/?actors=wuzhu/govcon-recompete-procurement-mcp" --header "Authorization: Bearer <YOUR_APIFY_TOKEN>"
 ```
+
+## Example search — up to 12 opportunities
+
+Ask “Find software contracts expiring in the US in 60–270 days and recent UK and EU software tenders. Show the buyer, incumbent, key date and official link.”
+
+```json
+{
+  "keywords": ["software"],
+  "daysBack": 14,
+  "recompeteMinDaysOut": 60,
+  "recompeteMaxDaysOut": 270,
+  "maxResultsPerSource": 5,
+  "maxTotalResults": 12
+}
+```
+
+Each final dataset row triggers one `procurement-opportunity` event at the base rate of **$0.008**. Twelve rows cost $0.096 in result events. Filtered records, duplicates and empty runs trigger zero additional events.
 
 ## Inputs
 
