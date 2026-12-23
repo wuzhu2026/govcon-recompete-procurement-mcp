@@ -4,22 +4,18 @@
 
 Find US federal contracts approaching expiry alongside UK and European tender notices. Each result includes the buyer, a link to the official record, the relevant date and a breakdown of its score. US awards also identify the incumbent when disclosed.
 
+[Expiring federal IT contracts sample (NAICS 5415)](https://wuzhu2026.github.io/notes/expiring-federal-it-contracts-naics-5415.html) — View the table for free. Official public sources include USAspending, Contracts Finder and TED. Hosted searches are billed per returned opportunity.
+
 ## Quick Try — 1 procurement lead
 
 1. Open the [Apify Store listing](https://apify.com/wuzhu/govcon-recompete-procurement-mcp), click **Try** or **Start** and sign in to Apify. No MCP setup is needed.
 2. In **Input → JSON**, replace the entire input with this query.
 
 ```json
-{
-  "keywords": [
-    "software"
-  ],
-  "maxResultsPerSource": 1,
-  "maxTotalResults": 1
-}
+{"keywords":["software"],"maxResultsPerSource":1,"maxTotalResults":1}
 ```
 
-**Pay per event.** One returned opportunity costs $0.008 at the base rate ($8/1,000). Eligible Apify subscribers may see Store rates starting at $5.60/1,000. The live Store price for your account applies. No matches means no event charge.
+**Base price** (pay per event) — $0.008/opportunity ($8/1,000 opportunities). Eligible Apify subscribers may see Store rates starting at $5.60/1,000. The live Store price for your account applies. No matches means no event charge.
 
 Click **Start** and open **Output → Ranked opportunities** or the default dataset. Check `buyerAgency` and `deadlineOrExpiryDate` against `sourceUrl`. A US expiry is a lead, not a confirmed tender. If no rows appear, check **Filter audit** for warnings and try removing `keywords`.
 
