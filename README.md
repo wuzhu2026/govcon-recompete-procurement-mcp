@@ -1,6 +1,8 @@
-# Cross-Atlantic GovCon Recompete & Public Procurement Intelligence MCP
+# Cross-Atlantic GovCon Recompete & Public Procurement Intelligence MCP — by Wuzhu
 
 [![Apify Store](https://img.shields.io/badge/Apify%20Store-wuzhu%2Fgovcon--recompete--procurement--mcp-00B2FF?logo=apify&logoColor=white)](https://apify.com/wuzhu/govcon-recompete-procurement-mcp)
+
+Part of the [Wuzhu MCP Hub](https://wuzhu2026.github.io/mcp.html) (`io.github.wuzhu2026/govcon-recompete-procurement-mcp`).
 
 Find US federal contracts approaching expiry alongside UK and European tender notices. Each result includes the buyer, a link to the official record, the relevant date and a breakdown of its score. US awards also identify the incumbent when disclosed.
 
